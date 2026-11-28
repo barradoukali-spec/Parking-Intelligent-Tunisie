@@ -32,7 +32,51 @@ $('submitBtn').addEventListener('click',()=>{
  }
  $('plate').value='';save();
 });
-$('cameraBtn').addEventListener('click',()=>{$('feedback').textContent='Prototype Web : branchement caméra/OCR à effectuer via le module Python.';});
+let cameraStream=null;
+let ocrWorker=null;
+$('cameraBtn').addEventListener('click',async()=>{
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+    $('video').srcObject=null;
+    $('cameraBtn').textContent='📷 Démarrer caméra';
+    $('ocrBtn').disabled=true;
+    $('feedback').textContent='Caméra arrêtée.';
+    return;
+  }
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    $('video').srcObject=cameraStream;
+    $('cameraBtn').textContent='⏹ Arrêter caméra';
+    $('ocrBtn').disabled=false;
+    $('feedback').textContent='Caméra active. Alignez la plaque dans le cadre vert.';
+  }catch(err){
+    $('feedback').textContent='Impossible d’ouvrir la caméra. Autorisez l’accès caméra dans le navigateur.';
+    console.error(err);
+  }
+});
+$('ocrBtn').addEventListener('click',async()=>{
+  if(!cameraStream){$('feedback').textContent='Démarrez la caméra avant la capture.';return;}
+  const video=$('video'),canvas=$('captureCanvas'),ctx=canvas.getContext('2d');
+  if(video.videoWidth===0){$('feedback').textContent='La caméra démarre… réessayez dans quelques secondes.';return;}
+  // Crop central: l'utilisateur aligne la plaque dans le cadre vert.
+  const cw=Math.round(video.videoWidth*0.70), ch=Math.round(video.videoHeight*0.25);
+  const sx=Math.round(video.videoWidth*0.15), sy=Math.round(video.videoHeight*0.375);
+  canvas.width=cw;canvas.height=ch;
+  ctx.drawImage(video,sx,sy,cw,ch,0,0,cw,ch);
+  $('feedback').textContent='OCR en cours… (la première utilisation télécharge les modèles)';
+  $('ocrBtn').disabled=true;
+  try{
+    if(!ocrWorker) ocrWorker=await Tesseract.createWorker('eng+ara');
+    const result=await ocrWorker.recognize(canvas);
+    const text=(result.data.text||'').replace(/\\s+/g,' ').trim();
+    $('plate').value=text;
+    $('feedback').textContent=text?'Texte OCR détecté : vérifiez/corrigez la plaque puis enregistrez.':'Aucun texte détecté. Rapprochez la caméra et recommencez.';
+  }catch(err){
+    $('feedback').textContent='Erreur OCR. Vérifiez Internet et recommencez.';
+    console.error(err);
+  }finally{$('ocrBtn').disabled=false;}
+});
 $('clearBtn').addEventListener('click',()=>{if(confirm('Supprimer tout l’historique de démonstration ?')){records=[];save();$('feedback').textContent='Historique effacé.';}});
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 render();

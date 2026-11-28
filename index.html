@@ -34,9 +34,15 @@
           <label>Numéro d'immatriculation<input id="plate" placeholder="Ex. 123 تونس 4567" autocomplete="off"></label>
           <label>Action<select id="action"><option value="entry">Entrée parking</option><option value="exit">Sortie parking</option></select></label>
         </div>
-        <div class="form-actions"><button class="btn-primary" id="submitBtn">＋ Enregistrer le pointage</button><button class="btn-secondary" id="cameraBtn">📷 Caméra (prototype)</button></div>
+        <div class="form-actions"><button class="btn-primary" id="submitBtn">＋ Enregistrer le pointage</button><button class="btn-secondary" id="cameraBtn">📷 Démarrer caméra</button><button class="btn-secondary" id="ocrBtn" disabled>🔎 Capture + OCR</button></div>
         <p id="feedback" class="feedback"></p>
-        <div class="camera-placeholder"><div class="camera-frame">📷<span>Zone caméra / reconnaissance de plaque</span><small>Connexion OpenCV & OCR à intégrer via Python</small></div></div>
+        <div class="camera-box" id="cameraBox">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="plate-guide" aria-hidden="true"></div>
+          <div class="camera-note">Place la plaque dans le cadre vert, puis Capture + OCR</div>
+          <canvas id="captureCanvas" hidden></canvas>
+        </div>
+        <p class="ocr-note">Prototype OCR navigateur : la lecture peut être incorrecte. Vérifie et corrige la plaque avant le pointage.</p>
       </article>
       <article class="panel occupancy">
         <div class="panel-heading"><div><h2>Occupation</h2><p>État en temps réel (démo)</p></div></div>
@@ -52,6 +58,6 @@
     </section>
     <footer>SmartParking · Projet académique · Prototype front-end</footer>
   </main>
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>\n  <script src="script.js"></script>
 </body>
 </html>
