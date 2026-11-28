@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Intelligent | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">🅿</span><div><b>SmartParking</b><small>Gestion intelligente</small></div></div>
+    <nav>
+      <a class="active" href="#dashboard">▦ &nbsp; Dashboard</a>
+      <a href="#vehicles">🚘 &nbsp; Véhicules</a>
+      <a href="#history">◷ &nbsp; Historique</a>
+    </nav>
+    <div class="side-bottom"><div class="status-dot"></div> Système en ligne <small>Version démo</small></div>
+  </aside>
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div><h1>Dashboard</h1><p>Vue d'ensemble de votre parking</p></div>
+      <div class="top-right"><span class="date" id="today"></span><span class="avatar">SP</span></div>
+    </header>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Places totales</span><span class="stat-icon blue">▣</span></div><strong id="total">50</strong><small>Capacité du parking</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Véhicules présents</span><span class="stat-icon green">🚗</span></div><strong id="inside">0</strong><small>En stationnement actuellement</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Places disponibles</span><span class="stat-icon purple">✓</span></div><strong id="available">50</strong><small>Places libres</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Entrées aujourd'hui</span><span class="stat-icon orange">↗</span></div><strong id="entriesToday">0</strong><small>Flux journalier</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel" id="vehicles">
+        <div class="panel-heading"><div><h2>Pointage véhicule</h2><p>Enregistrer une entrée ou une sortie</p></div><span class="live-pill">● Démo active</span></div>
+        <div class="form-grid">
+          <label>Numéro d'immatriculation<input id="plate" placeholder="Ex. 123 تونس 4567" autocomplete="off"></label>
+          <label>Action<select id="action"><option value="entry">Entrée parking</option><option value="exit">Sortie parking</option></select></label>
+        </div>
+        <div class="form-actions"><button class="btn-primary" id="submitBtn">＋ Enregistrer le pointage</button><button class="btn-secondary" id="cameraBtn">📷 Caméra (prototype)</button></div>
+        <p id="feedback" class="feedback"></p>
+        <div class="camera-placeholder"><div class="camera-frame">📷<span>Zone caméra / reconnaissance de plaque</span><small>Connexion OpenCV & OCR à intégrer via Python</small></div></div>
+      </article>
+      <article class="panel occupancy">
+        <div class="panel-heading"><div><h2>Occupation</h2><p>État en temps réel (démo)</p></div></div>
+        <div class="ring-wrap"><div class="ring" id="ring"><div><strong id="percent">0%</strong><small>occupé</small></div></div></div>
+        <div class="occupancy-legend"><span><i class="legend-dot occupied"></i>Occupées <b id="occupiedLabel">0</b></span><span><i class="legend-dot free"></i>Libres <b id="freeLabel">50</b></span></div>
+        <div class="capacity"><span>Capacité totale</span><b>50 places</b></div>
+      </article>
+    </section>
+    <section class="panel history-panel" id="history">
+      <div class="panel-heading"><div><h2>Historique des pointages</h2><p>Entrées et sorties récentes</p></div><button class="btn-secondary small" id="clearBtn">Effacer historique</button></div>
+      <div class="table-wrap"><table><thead><tr><th>PLAQUE</th><th>ENTRÉE</th><th>SORTIE</th><th>DURÉE</th><th>STATUT</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div id="empty" class="empty">Aucun véhicule enregistré. Ajoutez un pointage pour commencer.</div>
+    </section>
+    <footer>SmartParking · Projet académique · Prototype front-end</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
